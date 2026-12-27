@@ -1,0 +1,1 @@
+window.OGP_IMAGES = {};

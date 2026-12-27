@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#181a1e">
+<title>ZALTHOR WORKS</title>
+<meta name="description" content="ざるそー（Zalthor）のゲーム・イラスト・VRなどの創作活動をまとめたポートフォリオです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZALTHOR WORKS">
+<meta property="og:description" content="ざるそー（Zalthor）のゲーム・イラスト・VRなどの創作活動をまとめたポートフォリオです。">
+<meta property="og:url" content="https://zalthor00.github.io/">
+
+<meta property="og:image" content="https://zalthor00.github.io/images/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="images/icon.png" type="image/png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#181a1e; --panel:#24262c; --hover:#2c2f36; --line:#3b3e46;
+  --text:#f6f4ef; --muted:#b2b4bd; --accent:#f2cf73;
+  --green:#92c9ad; --pink:#df9db5; --blue:#a3b9e7;
+  --max:1120px; --radius:12px; --gutter:clamp(18px,4.5vw,56px);
+  --work-thumb:144px;
+ --gallery-columns:6; 
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.shell{max-width:calc(var(--max) + 2 * var(--gutter));margin:auto;padding-inline:var(--gutter)}
+header{position:sticky;top:0;z-index:10;background:#181a1ef7;border-bottom:1px solid var(--line)}
+.header-row{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:28px}
+.brand{font-size:20px;letter-spacing:-.05em;font-weight:900;white-space:nowrap;line-height:1}
+.brand span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:4px;min-width:0}
+nav a{padding:9px 11px;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap;border-radius:6px;color:var(--muted)}
+nav a:hover,nav a[aria-current="location"]{background:var(--panel);color:var(--accent)}
+.hero{padding-block:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:center}
+.hero h1{font-size:clamp(28px,3.5vw,44px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px;font-weight:900}
+.hero p{font-size:15px;color:var(--muted);margin:0 0 18px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;gap:12px;align-items:center;padding:11px 18px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:800}
+.btn.primary{background:var(--accent);color:#211e17;border-color:var(--accent)}
+.btn.secondary:hover{background:var(--hover)}
+.btn.primary:hover{background:#ffe099}
+.avatar{display:grid;place-items:center;position:relative;width:200px;height:200px;max-width:100%;background:transparent;overflow:hidden;text-align:center;justify-self:end}
+.avatar img[hidden]{display:none}
+.avatar img{width:100%;height:100%;object-fit:contain}
+.hero-avatars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:420px;justify-self:end}
+.hero-avatars figure{margin:0;min-width:0;text-align:center}
+.hero-avatars .avatar{width:100%;height:auto;aspect-ratio:1/1}
+.hero-avatars figcaption{font-size:12px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.avatar-fallback{font-size:13px;color:var(--muted);padding:12px}
+.avatar-fallback[hidden]{display:none}
+.avatar-mark{width:96px;height:96px;border-radius:27px;border:3px solid var(--accent);display:grid;place-items:center;transform:rotate(-5deg);margin:0 auto 15px;color:var(--accent);font-size:54px;font-weight:1000;line-height:1}
+.placeholder-label{font-size:11px;color:var(--muted)}
+.section{padding-block:54px 64px;border-top:1px solid var(--line)}
+.section-heading{display:flex;align-items:baseline;gap:15px;margin-bottom:24px}
+.section-heading h2{font-size:clamp(24px,3.2vw,36px);font-weight:900;line-height:1.05;letter-spacing:-.035em;margin:0;padding-left:12px;border-left:4px solid var(--section-color,var(--accent))}
+.section-heading span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-width:0;display:grid;grid-template-columns:var(--work-thumb) minmax(0,1fr);align-items:start;gap:14px;padding:14px}
+.media{aspect-ratio:16/9;background:#2b3433;display:grid;place-items:center;position:relative}
+.thumb{width:100%;min-width:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;color:inherit;cursor:pointer;transition:border-color .15s,filter .15s;text-align:center}
+.thumb:hover{border-color:var(--accent);filter:brightness(1.08)}
+.gallery button.thumb{cursor:zoom-in}
+.thumb::after{content:"↗";position:absolute;right:4px;bottom:4px;font-size:12px;line-height:20px;width:20px;height:20px;background:#17191de6;color:#fff;border-radius:5px}
+.thumb .media-label{font-size:10px;line-height:1.35;padding:3px}
+.card .thumb{aspect-ratio:4/3}
+.thumb img{min-width:0}
+.media.placeholder{background:linear-gradient(145deg,#33433a,#28332f);color:#c8e6d6}
+.media.placeholder.blue{background:linear-gradient(145deg,#343e55,#292f40);color:#c9d8f8}
+.media.placeholder.purple{background:linear-gradient(145deg,#463851,#322c40);color:#ead0f4}
+.media.placeholder.neutral{background:#303239;color:var(--muted)}
+.media .media-label[hidden]{display:none}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media.placeholder .media-label{font-size:10px;letter-spacing:.02em}
+.card-body{min-width:0;padding:0}
+.meta{font-size:11px;letter-spacing:.05em;font-weight:800;color:var(--muted);margin-bottom:4px}
+.card h3{font-size:18px;margin:0 0 5px;line-height:1.45}
+.award{color:var(--accent);font-size:12px;font-weight:700;margin:4px 0 6px;overflow-wrap:anywhere}
+.card p{font-size:13px;margin:0;color:var(--muted);overflow-wrap:anywhere}
+.work-link{display:inline-block;color:var(--accent);font-size:12px;font-weight:700;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(var(--gallery-columns),minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;min-width:0}
+.gallery .media{aspect-ratio:1/1;border:1px dashed var(--line);border-radius:var(--radius);background:#29282e;color:#cdc4cf}
+
+.gallery .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+.gallery figure:nth-child(4n+2) .media{background:#2b3033}
+.gallery figure:nth-child(4n+3) .media{background:#32302b}
+.gallery figure:nth-child(4n+4) .media{background:#2d2c36}
+.gallery figcaption{margin-top:9px;font-size:12px;color:var(--muted)}
+.entries{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);overflow:hidden}
+.entry{display:flex;align-items:center;gap:16px;padding:16px 20px}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry strong{font-size:15px;display:block}
+.entry small{font-size:12px;color:var(--muted);display:block}
+.entry .tag{margin-left:auto;color:var(--section-color,var(--accent));font-weight:750;font-size:11px;white-space:nowrap}
+.restricted{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius)}
+.restricted summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;font-size:13px;font-weight:750;list-style:none;border-radius:var(--radius)}
+.restricted summary::-webkit-details-marker{display:none}
+.restricted summary::after{content:"＋";font-size:19px;line-height:1;color:var(--muted)}
+.restricted[open] summary::after{content:"−"}
+.restricted summary:hover{background:var(--hover)}
+.restricted[open] .text-closed,.restricted:not([open]) .text-open{display:none}
+.restricted-note{font-size:12px;color:var(--muted);padding:0 20px;margin:0 0 13px}
+.restricted-content{padding:0 20px 20px}
+.restricted-content .cards{margin-top:8px}
+.restricted-content .card{background:var(--bg)}
+
+.preview-dialog{border:1px solid var(--line);border-radius:14px;padding:0;background:var(--panel);color:var(--text);width:min(1080px,calc(100vw - 28px));max-width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto}
+.preview-dialog::backdrop{background:#000c}
+.preview-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.preview-title{font-size:14px;font-weight:750;min-width:0;overflow-wrap:anywhere}
+.preview-close{cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:7px;padding:5px 12px;flex:none;font-size:13px}
+.preview-close:hover{background:var(--hover)}
+.preview-body{display:grid;place-items:center;padding:16px;min-height:0;background:var(--bg)}
+.preview-image{display:block;max-width:100%;max-height:calc(100vh - 126px);max-height:calc(100dvh - 126px);width:auto;height:auto;object-fit:contain}
+.preview-image[hidden],.preview-message[hidden]{display:none}
+.preview-message{display:grid;place-items:center;width:min(100%,650px);aspect-ratio:4/3;background:var(--panel);border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.about{display:flex;align-items:center;gap:23px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.avatar-mini{width:76px;height:76px;flex:none;background:transparent;color:var(--accent);border-radius:18px;display:block;font-size:36px;font-weight:900;border:0;object-fit:contain}
+.about h3{font-size:19px;line-height:1.3;margin:0 0 5px}
+.about p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.about a{font-weight:750;font-size:13px;color:var(--accent)}
+footer{padding:24px 0 42px;border-top:1px solid var(--line)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.footer-row a{font-weight:700}
+@media(max-width:1040px){
+ :root{--gallery-columns:4;--work-thumb:124px}
+ .header-row{flex-direction:column;align-items:flex-start;gap:0;padding-top:20px;min-height:auto}
+ nav{width:100%;overflow:auto;scrollbar-width:none;margin-top:12px;padding-bottom:10px;gap:1px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{padding:8px 10px}
+ .hero{gap:25px;padding-block:28px}
+}
+@media(max-width:760px){
+ .cards{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ html{scroll-padding-top:125px}
+ .header-row{padding-top:17px}
+ .brand{font-size:18px}
+ nav{margin-top:9px}
+ nav a{font-size:10px;padding:8px 9px}
+ .hero{grid-template-columns:1fr;padding-block:24px;gap:14px;text-align:center}
+ .hero .buttons{justify-content:center}
+ .hero h1{font-size:30px}
+ .hero p{font-size:14px}
+ .hero-avatars{order:-1;justify-self:center;max-width:300px;gap:12px}
+ .avatar-mark{width:55px;height:55px;border-radius:15px;font-size:32px;margin-bottom:7px;border-width:2px}
+ .section{padding-block:33px 42px}
+ .section-heading{flex-wrap:wrap;gap:7px 10px;margin-bottom:17px}
+ .section-heading h2{font-size:25px}
+ .section-heading span{font-size:12px}
+ .cards{grid-template-columns:1fr;gap:12px}
+ :root{--gallery-columns:3;--work-thumb:108px}
+ .gallery{gap:12px 8px}
+ .card{gap:10px;padding:10px}
+ .card-body{padding:0}
+ .card h3{font-size:15px}
+ .card p{font-size:12px}
+ .restricted summary{padding:13px}
+ .restricted-note{padding:0 13px}
+ .restricted-content{padding:0 10px 10px}
+ .entry{padding:13px;gap:8px}
+ .entry strong{font-size:14px}
+ .entry small{font-size:11px}
+ .entry .tag{font-size:10px}
+ .about{padding:16px;gap:13px;align-items:flex-start}
+ .avatar-mini{width:52px;height:52px;font-size:25px;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="shell header-row">
+    <a class="brand" href="#top" aria-label="ZALTHOR WORKS トップ">ZALTHOR<span> WORKS</span></a>
+    <nav aria-label="ページ内ナビゲーション">
+      <a href="#game">GAME</a>
+      <a href="#illustration">ILLUSTRATION</a>
+      <a href="#development">VR</a>
+      <a href="#collaboration">COLLABORATION</a>
+      <a href="#activities">ACTIVITIES</a>
+      <a href="#r18">R-18</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Zalthor/<span style="font-size:medium;">ザルソー/ざるそー</span></h1>
+      <p>趣味から生まれた創作活動をまとめています。</p>
+      <div class="buttons">
+        <a class="btn primary" href="#game">作品を見る <span aria-hidden="true">↓</span></a>
+        <a class="btn secondary" href="https://x.com/zalthor00" rel="noopener noreferrer" target="_blank">X / @zalthor00 <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="https://www.pixiv.net/users/2501998" rel="noopener noreferrer" target="_blank">pixiv <span aria-hidden="true">↗</span></a>
+        
+      </div>
+    </div>
+    
+    <div class="hero-avatars">
+      <figure><div class="avatar"><img src="images/icon.png" alt="ざるそーの自作キャラクター"></div><figcaption>2D(アイコン)</figcaption></figure>
+      <figure><div class="avatar"><img src="images/avatar.png" alt="VRアバター" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="avatar-fallback" hidden>3D(VRアバター)</span></div><figcaption>3D(VRアバター)</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="game" class="section" style="--section-color:var(--green)" aria-labelledby="game-title">
+    <div class="section-heading"><h2 id="game-title">GAME</h2><span>ゲーム作品</span></div>
+    <div class="cards">
+      
+      
+      <article class="card">
+        
+        <a class="media thumb placeholder" href="https://store.steampowered.com/app/2293830/_/" target="_blank" rel="noopener noreferrer" aria-label="帰ろう 私たちの村への作品ページを開く（別タブ）"><span class="media-label">ゲーム画像</span></a>
+        <div class="card-body">
+          <h3>帰ろう 私たちの村へ</h3>
+          <div class="award">RPGツクールシリーズサンプル</div><p>生き別れの兄を探し旅に出る主人公、アスティに待ち受ける運命とは…？</p>
+        </div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://www.freem.ne.jp/win/game/19049" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>VIT全振りと行く！！</h3><div class="award">🏆第14回ふりーむ！コンテストブラウザゲーム部門賞</div><p>TRPGの楽しみの一つと言えば最初の能力の振り分けですよね。でも、あなたの相棒はVIT(バイタリティ)に能力を全ぶっぱ！そんなナイト様と一緒に冒険の旅に出かけましょう！サイコロを使ったTRPG風ADV。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://plicy.net/GamePlay/123204" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>PokerVoice</h3><div class="award">🏆2020年PLiCyゲームコンテスト敢闘賞受賞</div><p>VOICEROIDの皆さんとポーカーができるゲームです。相手の声色で手札が分かるかも…？な声が大事なゲーム。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://plicy.net/GamePlay/162870" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>PokerVoice2</h3><p>PokerVoiceがオリジナルキャラで登場！</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://plicy.net/GamePlay/52925" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>メイちゃんと夢の世界の大冒険！！</h3><div class="award">🏆第5回PLiCyゲームコンテストシナリオ部門賞</div><p>限界女子のメーティスさんが夢の中で奇妙な妖精と大冒険！子ども向けアナログ知育ゲームブックをイメージして作ったゲームです。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://www.freem.ne.jp/win/game/20885" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>ヨシミサン</h3><div class="award">🏆第1回ラノリンピック最優秀賞</div><p>ウソから生まれた都市伝説、ヨシミサンの正体とは…？短編ホラーノベルです。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://novelgame.jp/games/show/5412" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>女嫌い</h3><p>幼いころに将来を約束した男の子。でも再会したときに自分のことを忘れられてたら？そもそも女の子を好きじゃなかったら？短編ノベル。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://plicy.net/GamePlay/79748" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>マーシャ・エリンと占いの館</h3><p>RPGツクール公式ストアのイメージキャラ、マーシャ・エリンさんといろんな占いで遊ぼう！</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://www.freem.ne.jp/win/game/21168" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>ADVで分かる！タスク管理</h3><p>タスク管理の基礎の基礎を学べる意識高い系ライフハックコメディ！</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://www.freem.ne.jp/win/game/18171" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>夏のヒロイン(28)</h3><p>あれは…黒髪ロングに白のワンピ、まさに夏のヒロイン！だけど実は…？短編ノベル。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://www.freem.ne.jp/win/game/15730" target="_blank" rel="noopener noreferrer" aria-label="ゲーム作品のページを開く（別タブ）"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>イチゴ亭へようこそ！！</h3><p>このバーには変わったお客様が多いんですよ。おや、噂をすれば…？初めて作ったPCゲームです。</p></div>
+      </article>
+      
+    </div>
+  </section>
+
+  <section id="illustration" class="section" style="--section-color:var(--pink)" aria-labelledby="illustration-title">
+    <div class="section-heading"><h2 id="illustration-title">ILLUSTRATION</h2><span>イラスト作品</span></div>
+    <div class="gallery">
+      
+      <figure><button class="media thumb" type="button" aria-label="miniskirt"><img src="images/illustration/miniskirt.png" alt="ミニスカートの日" loading="lazy"></button><figcaption>ミニスカートの日</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="yuruhuwasanta"><img src="images/illustration/yuruhuwasanta.png" alt="ゆるふわサンタ" loading="lazy"></button><figcaption>2026クリスマス</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="gizabrains_design_contest"><img src="images/illustration/gizabrains_design_contest.png" alt="ギザブレインズ デザインコンテスト" loading="lazy"></button><figcaption>タツノオトシゴ</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="sister"><img src="images/illustration/sister.png" alt="シスター" loading="lazy"></button><figcaption>シスターさん</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="galyawn"><img src="images/illustration/galyawn.png" alt="ギャルのあくび" loading="lazy"></button><figcaption>ギャルヤドン</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="yudukiyukari"><img src="images/illustration/yudukiyukari.png" alt="結月ゆかり" loading="lazy"></button><figcaption>結月ゆかり</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="ui"><img src="images/illustration/ui.png" alt="しぐれうい" loading="lazy"></button><figcaption>雨衣</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="tuinachan"><img src="images/illustration/tuinachan.png" alt="ついなちゃん" loading="lazy"></button><figcaption>ついなちゃん</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="kiritan"><img src="images/illustration/kiritan.png" alt="東北きりたん" loading="lazy"></button><figcaption>東北きりたん</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="drako"><img src="images/illustration/drako.png" alt="ドラコ" loading="lazy"></button><figcaption>ドラ子</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="rikka"><img src="images/illustration/rikka.png" alt="小春六花" loading="lazy"></button><figcaption>小春六花</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="shochumimai"><img src="images/illustration/shochumimai.png" alt="暑中見舞い" loading="lazy"></button><figcaption>暑中見舞い</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="retropop"><img src="images/illustration/retropop.png" alt="レトロポップ" loading="lazy"></button><figcaption>レトロポップ</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="bunny"><img src="images/illustration/bunny.png" alt="バニーガール" loading="lazy"></button><figcaption>バニーガール</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="hatunemiku"><img src="images/illustration/hatunemiku.png" alt="初音ミク" loading="lazy"></button><figcaption>初音ミク</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="natsukikarin"><img src="images/illustration/natsukikarin.png" alt="夏色花梨" loading="lazy"></button><figcaption>夏色花梨</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="serogaki"><img src="images/illustration/serogaki.png" alt="セロガキ" loading="lazy"></button><figcaption>ドパガキならぬ　セロガキ</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="zunko"><img src="images/illustration/zunko.png" alt="東北ずん子" loading="lazy"></button><figcaption>東北ずん子</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="kasukabetumugi"><img src="images/illustration/kasukabetumugi.png" alt="春日部つむぎ" loading="lazy"></button><figcaption>春日部つむぎ</figcaption></figure>
+      <figure><button class="media thumb" type="button" aria-label="zundamon"><img src="images/illustration/zundamon.png" alt="ずんだもん" loading="lazy"></button><figcaption>ずんだもん</figcaption></figure>
+      
+    </div>
+  </section>
+
+  <section id="development" class="section" style="--section-color:var(--blue)" aria-labelledby="development-title">
+    <div class="section-heading"><h2 id="development-title">VR</h2><span>VR作品</span></div>
+    <div class="cards">
+      <article class="card">
+        <a class="media thumb placeholder blue" href="https://cluster.mu/w/dde3c6c3-795d-49bc-a101-99cfc0c345df" target="_blank" rel="noopener noreferrer" aria-label="ワールドの作品ページを開く（別タブ）"><span class="media-label">ワールド画像</span></a>
+        <div class="card-body"><div class="meta">cluster</div><h3>青空バッティングセンター</h3><p>実際に打てる！投げられる！リアル体験型VRバッティングセンター。</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder purple" href="https://cluster.mu/w/4916c454-2451-4c35-ba19-d879172ca4fe" target="_blank" rel="noopener noreferrer" aria-label="ワールドの作品ページを開く（別タブ）"><span class="media-label">ワールド画像</span></a>
+        <div class="card-body"><div class="meta">cluster</div><h3>昭和レトロ列車</h3><p>昭和の雰囲気漂う夕焼けの中を走る列車のワールド。</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="collaboration" class="section" aria-labelledby="collaboration-title">
+    <div class="section-heading"><h2 id="collaboration-title">COLLABORATION</h2><span>制作協力</span></div>
+    <div class="cards">
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://magicstory2.jimdofree.com/" target="_blank" rel="noopener noreferrer" aria-label="協力作品のページを開く"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>まじっくすと～り～2(るかか様)</h3><p>テストプレイ協力</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://hirosroom.sakura.ne.jp/miratore/01.html" target="_blank" rel="noopener noreferrer" aria-label="協力作品のページを開く"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>ミラクル★トレジャー(知内ひろ様)</h3><p>テストプレイ協力</p></div>
+      </article>
+      
+      <article class="card">
+        <a class="media thumb placeholder neutral" href="https://booth.pm/ja/items/9138461" target="_blank" rel="noopener noreferrer" aria-label="協力作品のページを開く"><span class="media-label">作品画像</span></a>
+        <div class="card-body"><h3>FallDawn(路地の浦様)</h3><p>テストプレイ協力</p></div>
+      </article>
+      
+    </div>
+  </section>
+
+  <section id="activities" class="section" aria-labelledby="activities-title">
+    <div class="section-heading"><h2 id="activities-title">ACTIVITIES</h2><span>その他活動</span></div>
+    <div class="entries">
+      
+      <div class="entry"><div><strong>コンテスト審査員活動</strong>
+      
+      <small>PLiCyゲームコンテスト審査員</small>
+      <small>明るいゲームコンテスト審査員</small>
+      <small>世界ファンタジーゲームコンテスト審査員</small>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="r18" class="section" style="--section-color:#d3a9b2" aria-labelledby="r18-title">
+    <div class="section-heading"><h2 id="r18-title">R-18</h2><span>18歳以上向け作品への制作協力</span></div>
+    
+    <details class="restricted" id="restricted-works">
+      <summary><span class="text-closed">18歳以上の方：作品を表示する</span><span class="text-open">R-18作品を閉じる</span></summary>
+      <div class="restricted-content">
+        <div class="cards">
+          
+         <article class="card">
+          <a class="media thumb placeholder neutral" href="https://www.dlsite.com/maniax/work/=/product_id/RJ033745.html" target="_blank" rel="noopener noreferrer" aria-label="協力作品のページを開く"><span class="media-label">作品画像</span></a>
+          <div class="card-body"><h3>アユマリン707R Mission:02(九鷲見亮介様)</h3><p>テストプレイ協力</p></div>
+         </article>
+           
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="section-heading"><h2 id="about-title">ABOUT</h2><span>プロフィール</span></div>
+    <div class="about">
+      
+      <img class="avatar-mini" src="images/icon.png" alt="ざるそーのアイコン">
+      <div><h3>Zalthor/<span style="font-size:medium;">ザルソー/ざるそー</span></h3><p>ゲーム制作、アプリ開発、イラストなど、個人で創作活動をしています。</p>
+      <a href="https://x.com/zalthor00" target="_blank" rel="noopener noreferrer">X / @zalthor00 ↗</a><br>
+      <a href="https://www.pixiv.net/users/2501998" target="_blank" rel="noopener noreferrer">pixiv ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-row"><a href="#top">ページトップへ ↑</a></div>
+</footer>
+
+<dialog class="preview-dialog" id="image-preview" aria-labelledby="preview-title">
+  <div class="preview-top">
+    <span class="preview-title" id="preview-title">作品画像</span>
+    <button class="preview-close" type="button" autofocus aria-label="拡大画像を閉じる">閉じる ×</button>
+  </div>
+  <div class="preview-body">
+    <img class="preview-image" alt="" hidden>
+    <div class="preview-message" role="status" hidden>ここに作品画像が表示されます。</div>
+  </div>
+</dialog>
+<script src="ogp-data.js"></script>
+<script>
+
+
+const dialog = document.getElementById('image-preview');
+const previewTitle = dialog.querySelector('.preview-title');
+const previewImage = dialog.querySelector('.preview-image');
+const previewMessage = dialog.querySelector('.preview-message');
+
+function showMessage(message) {
+  previewImage.hidden = true;
+  previewMessage.textContent = message;
+  previewMessage.hidden = false;
+}
+
+document.addEventListener('click', (event) => {
+  const thumb = event.target.closest('#illustration button.thumb');
+  if (!thumb) return;
+  const image = thumb.querySelector('img');
+  const title = thumb.closest('figure')?.querySelector('figcaption')?.textContent
+    || image?.alt || '作品画像';
+  previewTitle.textContent = title;
+  const source = image?.dataset.full || image?.currentSrc || image?.getAttribute('src') || image?.dataset.src;
+  previewImage.removeAttribute('src');
+  if (source) {
+    showMessage('画像を読み込んでいます…');
+    previewImage.alt = image.alt || title;
+    previewImage.src = source;
+  } else {
+    showMessage('ここに作品画像が表示されます。');
+  }
+  if (!dialog.open) dialog.showModal();
+});
+
+previewImage.addEventListener('load', () => {
+  previewMessage.hidden = true;
+  previewImage.hidden = false;
+});
+previewImage.addEventListener('error', () => {
+  if (previewImage.hasAttribute('src')) showMessage('画像を読み込めませんでした。画像ファイル名やパスを確認してください。');
+});
+dialog.querySelector('.preview-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  previewImage.removeAttribute('src');
+  previewImage.hidden = true;
+  previewMessage.hidden = true;
+});
+
+
+const restricted = document.getElementById('restricted-works');
+
+function applyOGP(root) {
+  root.querySelectorAll('a.media.thumb').forEach(a => {
+    if (a.querySelector('img')) return;
+    const url = a.getAttribute('href');
+    const source = window.OGP_IMAGES?.[url];
+    if (!source) return;
+    const img = document.createElement('img');
+    img.alt = a.closest('.card')?.querySelector('h3')?.textContent || '作品画像';
+    img.referrerPolicy = 'no-referrer';
+    img.loading = 'lazy';
+    const label = a.querySelector('.media-label');
+    img.addEventListener('load', () => { if (label) label.hidden = true; });
+    img.addEventListener('error', () => { img.remove(); if (label) label.hidden = false; });
+    a.append(img);
+    img.src = source;
+  });
+}
+['game','development','collaboration'].forEach(id => applyOGP(document.getElementById(id)));
+
+restricted.addEventListener('toggle', () => {
+  if (restricted.open) {
+    applyOGP(restricted);
+    restricted.querySelectorAll('img[data-src]').forEach(image => {
+      if (!image.hasAttribute('src')) image.setAttribute('src', image.dataset.src);
+    });
+  }
+  schedule();
+});
+
+
+
+const links = [...document.querySelectorAll('nav a')];
+const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+const header = document.querySelector('header');
+function markActive() {
+  const edge = header.getBoundingClientRect().bottom + 40;
+  let current = -1;
+  for (let i = 0; i < sections.length; i++) {
+    if (sections[i].getBoundingClientRect().top <= edge) current = i;
+  }
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = sections.length - 1;
+  links.forEach((link, i) => i === current ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+}
+let scheduled = false;
+function schedule() {
+  if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; markActive(); });
+  }
+}
+window.addEventListener('scroll', schedule, {passive:true});
+window.addEventListener('resize', schedule);
+markActive();
+</script>
+</body>
+</html>
